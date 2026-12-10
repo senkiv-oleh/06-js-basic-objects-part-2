@@ -8,7 +8,26 @@
  * @returns {Object} Example: const c = createCounter(5); c.increment() -> 6; c.reset() -> 5
  */
 function createCounter(initialValue = 0) {
-  // TODO: Implement function
+  return {
+    value: initialValue,
+
+    // this — це сам об'єкт-лічильник, тому this.value є його властивістю value
+    increment() {
+      this.value++;
+      return this.value;
+    },
+
+    decrement() {
+      this.value--;
+      return this.value;
+    },
+
+    // Скидаємо до значення, з яким лічильник було створено
+    reset() {
+      this.value = initialValue;
+      return this.value;
+    }
+  };
 }
 
 /**
@@ -19,7 +38,12 @@ function createCounter(initialValue = 0) {
  * @returns {Object} Example: ({ firstName: "Taras", lastName: "Shevchenko" }) -> user.getFullName() === "Taras Shevchenko"
  */
 function attachFullNameMethod(user) {
-  // TODO: Implement function
+  // Звичайна функція (не стрілочна), щоб this вказував на об'єкт user
+  user.getFullName = function () {
+    return `${this.firstName} ${this.lastName}`;
+  };
+
+  return user;
 }
 
 /**
@@ -34,7 +58,24 @@ function attachFullNameMethod(user) {
  * @returns {Object}
  */
 function createBankAccount(owner, initialBalance = 0) {
-  // TODO: Implement function
+  return {
+    owner,
+    balance: initialBalance,
+
+    deposit(amount) {
+      this.balance += amount;
+      return this.balance;
+    },
+
+    withdraw(amount) {
+      // Коштів недостатньо — баланс не змінюємо
+      if (amount > this.balance) {
+        return 'Insufficient funds';
+      }
+      this.balance -= amount;
+      return this.balance;
+    }
+  };
 }
 
 /**
@@ -44,7 +85,7 @@ function createBankAccount(owner, initialBalance = 0) {
  * @returns {string[]} Example: ({ name: "Kyiv", population: 2950000 }) -> ["name", "population"]
  */
 function getPropertyNames(obj) {
-  // TODO: Implement function
+  return Object.keys(obj);
 }
 
 /**
@@ -53,7 +94,8 @@ function getPropertyNames(obj) {
  * @returns {number} Example: ({ a: 1, b: 2, c: 3 }) -> 3; ({}) -> 0
  */
 function countProperties(obj) {
-  // TODO: Implement function
+  // Object.keys повертає масив ключів, а його довжина — це кількість властивостей
+  return Object.keys(obj).length;
 }
 
 /**
@@ -64,7 +106,16 @@ function countProperties(obj) {
  * @returns {number} Example: ({ a: 10, b: "hello", c: 25, d: true }) -> 35
  */
 function sumNumericValues(obj) {
-  // TODO: Implement function
+  let sum = 0;
+
+  for (const value of Object.values(obj)) {
+    // Додаємо лише числа; NaN теж має тип number, тому його виключаємо окремо
+    if (typeof value === 'number' && !Number.isNaN(value)) {
+      sum += value;
+    }
+  }
+
+  return sum;
 }
 
 /**
@@ -74,7 +125,8 @@ function sumNumericValues(obj) {
  * @returns {string[]} Example: ({ brand: "Apple", year: 2024 }) -> ["brand: Apple", "year: 2024"]
  */
 function formatObjectEntries(obj) {
-  // TODO: Implement function
+  // Object.entries дає масив пар [ключ, значення]; map перетворює кожну пару на рядок
+  return Object.entries(obj).map(([key, value]) => `${key}: ${value}`);
 }
 
 /**
@@ -85,7 +137,14 @@ function formatObjectEntries(obj) {
  * @returns {string|null} Example: ({ ua: 380, pl: 48, de: 49 }, 48) -> "pl"
  */
 function findKeyByValue(obj, targetValue) {
-  // TODO: Implement function
+  for (const key of Object.keys(obj)) {
+    // === не перетворює типи: 5 і "5" вважаються різними значеннями
+    if (obj[key] === targetValue) {
+      return key;
+    }
+  }
+
+  return null;
 }
 
 /**
@@ -97,7 +156,15 @@ function findKeyByValue(obj, targetValue) {
  * @returns {Object} Example: ({ width: 100, height: 200, title: "Menu" }, 2) -> { width: 200, height: 400, title: "Menu" }
  */
 function multiplyNumericProperties(obj, multiplier) {
-  // TODO: Implement function
+  for (const key in obj) {
+    const value = obj[key];
+
+    if (typeof value === 'number' && !Number.isNaN(value)) {
+      obj[key] = value * multiplier;
+    }
+  }
+
+  return obj;
 }
 
 /**
@@ -107,7 +174,17 @@ function multiplyNumericProperties(obj, multiplier) {
  * @returns {Object} Example: ({ a: 10, b: "text", c: 20, d: false }) -> { a: 10, c: 20 }
  */
 function filterNumericProperties(obj) {
-  // TODO: Implement function
+  const result = {};
+
+  for (const key of Object.keys(obj)) {
+    const value = obj[key];
+
+    if (typeof value === 'number' && !Number.isNaN(value)) {
+      result[key] = value;
+    }
+  }
+
+  return result;
 }
 
 module.exports = {
