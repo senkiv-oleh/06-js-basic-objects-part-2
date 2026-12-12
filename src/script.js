@@ -11,17 +11,17 @@ function createCounter(initialValue = 0) {
   const user = {
     value: initialValue,
     increment() {
-      this.value ++;
+      this.value++;
       return this.value
     },
     decrement() {
-      this.value --;
+      this.value--;
       return this.value
     },
     reset() {
-      this.value = 0
+      this.value = initialValue
       return this.value
-    }
+    },
   }
   return user
 }
@@ -117,7 +117,7 @@ function sumNumericValues(obj) {
  * @returns {string[]} Example: ({ brand: "Apple", year: 2024 }) -> ["brand: Apple", "year: 2024"]
  */
 function formatObjectEntries(obj) {
-  // 
+  return Object.entries(obj).map(([key, value]) => `${key}: ${value}`)
 }
 
 /**
@@ -128,7 +128,11 @@ function formatObjectEntries(obj) {
  * @returns {string|null} Example: ({ ua: 380, pl: 48, de: 49 }, 48) -> "pl"
  */
 function findKeyByValue(obj, targetValue) {
-  // TODO: Implement function
+  for (const key in obj) {
+    if (obj[key] === targetValue)
+      return key
+  }
+  return null
 }
 
 /**
@@ -140,7 +144,11 @@ function findKeyByValue(obj, targetValue) {
  * @returns {Object} Example: ({ width: 100, height: 200, title: "Menu" }, 2) -> { width: 200, height: 400, title: "Menu" }
  */
 function multiplyNumericProperties(obj, multiplier) {
-  // TODO: Implement function
+  for (const key in obj) {
+    if (typeof obj[key] === "number" && !Number.isNaN(obj[key]))
+      obj[key] *= multiplier
+  }
+  return obj
 }
 
 /**
@@ -150,8 +158,14 @@ function multiplyNumericProperties(obj, multiplier) {
  * @returns {Object} Example: ({ a: 10, b: "text", c: 20, d: false }) -> { a: 10, c: 20 }
  */
 function filterNumericProperties(obj) {
-  // TODO: Implement function
+  const name = {}
+  for (const key in obj) {
+    if (typeof obj[key] === "number" && !Number.isNaN(obj[key]))
+      name[key] = obj[key]
+  }
+  return name
 }
+
 
 module.exports = {
   createCounter,
