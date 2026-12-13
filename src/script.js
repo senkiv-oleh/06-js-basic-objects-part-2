@@ -7,9 +7,28 @@
  * @param {number} [initialValue=0]
  * @returns {Object} Example: const c = createCounter(5); c.increment() -> 6; c.reset() -> 5
  */
+  
 function createCounter(initialValue = 0) {
-  // TODO: Implement function
+  return {
+    value: initialValue,
+
+    increment() {
+      this.value++;
+      return this.value;
+    },
+
+    decrement() {
+      this.value--;
+      return this.value;
+    },
+
+    reset() {
+      this.value = initialValue;
+      return this.value;
+    }
+  };
 }
+
 
 /**
  * Task 6.2: Додати до переданого об'єкта `user` (який має властивості `firstName` та `lastName`)
@@ -18,9 +37,15 @@ function createCounter(initialValue = 0) {
  * @param {Object} user
  * @returns {Object} Example: ({ firstName: "Taras", lastName: "Shevchenko" }) -> user.getFullName() === "Taras Shevchenko"
  */
+  
 function attachFullNameMethod(user) {
-  // TODO: Implement function
+  user.getFullName = function() {
+    return this.firstName + " " + this.lastName;
+  };
+
+  return user;
 }
+
 
 /**
  * Task 6.3: Створити об'єкт банківського рахунку з властивостями та методами (використовуйте `this`):
@@ -32,10 +57,28 @@ function attachFullNameMethod(user) {
  * @param {string} owner
  * @param {number} [initialBalance=0]
  * @returns {Object}
- */
+ */ 
 function createBankAccount(owner, initialBalance = 0) {
-  // TODO: Implement function
+  return {
+    owner: owner,
+    balance: initialBalance,
+
+    deposit(amount) {
+      this.balance += amount;
+      return this.balance;
+    },
+
+    withdraw(amount) {
+      if (amount <= this.balance) {
+        this.balance -= amount;
+        return this.balance;
+      } else {
+        return "Insufficient funds";
+      }
+    }
+  };
 }
+
 
 /**
  * Task 6.4: Повернути масив усіх ключів (назв властивостей) переданого об'єкта `obj`
@@ -43,9 +86,11 @@ function createBankAccount(owner, initialBalance = 0) {
  * @param {Object} obj
  * @returns {string[]} Example: ({ name: "Kyiv", population: 2950000 }) -> ["name", "population"]
  */
+  
 function getPropertyNames(obj) {
-  // TODO: Implement function
+  return Object.keys(obj);
 }
+
 
 /**
  * Task 6.5: Повернути кількість власних властивостей (ключів) у переданому об'єкті `obj`.
@@ -53,7 +98,7 @@ function getPropertyNames(obj) {
  * @returns {number} Example: ({ a: 1, b: 2, c: 3 }) -> 3; ({}) -> 0
  */
 function countProperties(obj) {
-  // TODO: Implement function
+  return Object.keys(obj).length;
 }
 
 /**
@@ -63,9 +108,19 @@ function countProperties(obj) {
  * @param {Object} obj
  * @returns {number} Example: ({ a: 10, b: "hello", c: 25, d: true }) -> 35
  */
+  
 function sumNumericValues(obj) {
-  // TODO: Implement function
+  let sum = 0;
+
+  for (let key in obj) {
+    if (typeof obj[key] === "number" && !Number.isNaN(obj[key])) {
+      sum += obj[key];
+    }
+  }
+
+  return sum;
 }
+
 
 /**
  * Task 6.7: Перетворити пари ключ-значення об'єкта `obj` (за допомогою `Object.entries()`)
@@ -73,9 +128,13 @@ function sumNumericValues(obj) {
  * @param {Object} obj
  * @returns {string[]} Example: ({ brand: "Apple", year: 2024 }) -> ["brand: Apple", "year: 2024"]
  */
+  
 function formatObjectEntries(obj) {
-  // TODO: Implement function
+  return Object.entries(obj).map(([key, value]) => {
+    return `${key}: ${value}`;
+  });
 }
+
 
 /**
  * Task 6.8: Знайти та повернути перший ключ в об'єкті `obj`, значення якого строго дорівнює (`===`) `targetValue`.
@@ -84,9 +143,17 @@ function formatObjectEntries(obj) {
  * @param {*} targetValue
  * @returns {string|null} Example: ({ ua: 380, pl: 48, de: 49 }, 48) -> "pl"
  */
+  
 function findKeyByValue(obj, targetValue) {
-  // TODO: Implement function
+  for (let key in obj) {
+    if (obj[key] === targetValue) {
+      return key;
+    }
+  }
+
+  return null;
 }
+
 
 /**
  * Task 6.9: За допомогою циклу `for...in` змінити переданий об'єкт `obj` (за посиланням):
@@ -97,8 +164,15 @@ function findKeyByValue(obj, targetValue) {
  * @returns {Object} Example: ({ width: 100, height: 200, title: "Menu" }, 2) -> { width: 200, height: 400, title: "Menu" }
  */
 function multiplyNumericProperties(obj, multiplier) {
-  // TODO: Implement function
+  for (let key in obj) {
+    if (typeof obj[key] === "number" && !Number.isNaN(obj[key])) {
+      obj[key] *= multiplier;
+    }
+  }
+
+  return obj;
 }
+
 
 /**
  * Task 6.10: Створити та повернути НОВИЙ об'єкт, який містить лише ті властивості з `obj`,
@@ -106,8 +180,17 @@ function multiplyNumericProperties(obj, multiplier) {
  * @param {Object} obj
  * @returns {Object} Example: ({ a: 10, b: "text", c: 20, d: false }) -> { a: 10, c: 20 }
  */
+  
 function filterNumericProperties(obj) {
-  // TODO: Implement function
+  const result = {};
+
+  for (let key in obj) {
+    if (typeof obj[key] === "number" && !Number.isNaN(obj[key])) {
+      result[key] = obj[key];
+    }
+  }
+
+  return result;
 }
 
 module.exports = {
